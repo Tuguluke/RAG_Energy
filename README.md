@@ -55,6 +55,16 @@ Place PDF files into the `data/` directory. Example sources:
 
 ## Usage
 
+### Web UI (recommended)
+
+```bash
+streamlit run app.py
+```
+
+Opens at `http://localhost:8501`. Upload PDFs directly from the sidebar — no terminal needed.
+
+### CLI
+
 **Ingest documents** (run once, or again when you add new files):
 ```bash
 python ingest.py              # ingests all PDFs in ./data/
@@ -76,8 +86,9 @@ Example questions:
 
 ```
 RAG_Energy/
-├── ingest.py        # Load PDFs, chunk, embed, store in ChromaDB
-├── rag.py           # Interactive RAG Q&A loop
+├── app.py           # Streamlit web UI
+├── ingest.py        # Load PDFs, chunk, embed, store in ChromaDB (CLI)
+├── rag.py           # Interactive RAG Q&A loop (CLI)
 ├── requirements.txt
 ├── data/            # Place your PDF documents here (git-ignored)
 └── chroma_db/       # Auto-generated vector store (git-ignored)
